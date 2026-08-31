@@ -1,8 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MapPin, Clock, Volume2, VolumeX } from 'lucide-react';
-import RSVPForm from './RSVPForm'; // We'll extract RSVPForm
-import WishesForm from './WishesForm';
 
 function SectionBackground() {
   return (
@@ -23,31 +21,24 @@ export default function StoryApp() {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
 
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0
-  });
+  const calculateTimeLeft = () => {
+    const weddingDate = new Date('2026-09-26T09:00:00').getTime();
+    const now = new Date().getTime();
+    const distance = weddingDate - now;
+    if (distance < 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+    return {
+      days: Math.floor(distance / (1000 * 60 * 60 * 24)),
+      hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+      minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
+      seconds: Math.floor((distance % (1000 * 60)) / 1000)
+    };
+  };
+
+  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
 
   useEffect(() => {
-    const weddingDate = new Date('2026-12-12T09:00:00').getTime();
-
     const interval = setInterval(() => {
-      const now = new Date().getTime();
-      const distance = weddingDate - now;
-
-      if (distance < 0) {
-        clearInterval(interval);
-        return;
-      }
-
-      setTimeLeft({
-        days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-        minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-        seconds: Math.floor((distance % (1000 * 60)) / 1000)
-      });
+      setTimeLeft(calculateTimeLeft());
     }, 1000);
 
     return () => clearInterval(interval);
@@ -104,7 +95,7 @@ export default function StoryApp() {
               className="z-10 flex flex-col items-center gap-8"
             >
               <h1 className="script text-6xl sm:text-7xl text-[#2C2C2C] drop-shadow-sm font-normal text-center px-4">
-                Oshadini <span className="text-[#8B7355] text-5xl">&amp;</span> Chanupa
+                Jeshka <span className="text-[#8B7355] text-5xl">&amp;</span> Methushal
               </h1>
               <p className="text-sm uppercase tracking-[0.3em] text-[#2C2C2C] font-medium text-center">
                 Wedding Invitation
@@ -131,7 +122,7 @@ export default function StoryApp() {
             className="fixed inset-0 z-[100] bg-black flex items-center justify-center"
           >
             <video
-              src="/WhatsApp Video 2026-07-02 at 00.31.44.mp4"
+              src="/snaptik_7626793615695777044_v3 (online-video-cutter.com).mp4"
               autoPlay
               muted
               playsInline
@@ -179,47 +170,58 @@ export default function StoryApp() {
                   </motion.div>
                 )}
 
-                <p className="text-[12px] sm:text-sm uppercase tracking-[0.2em] font-medium text-[#2C2C2C] mb-1">
-                  INVITE YOU TO CELEBRATE
+                <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.15em] font-medium text-[#2C2C2C] mb-1 px-4 leading-relaxed">
+                  REQUEST THE HONOUR OF YOUR PRESENCE AND PRAYERS
                 </p>
-                <p className="text-[12px] sm:text-sm uppercase tracking-[0.2em] font-medium text-[#2C2C2C] mb-2 sm:mb-4">
-                  OUR
+                <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.15em] font-medium text-[#2C2C2C] mb-2 sm:mb-4 px-4 leading-relaxed">
+                  TO CELEBRATE THE MARRIAGE OF THEIR CHILDREN
                 </p>
 
-                <h1 className="script text-7xl sm:text-[5.5rem] text-[#2C2C2C] mb-8 sm:mb-12 drop-shadow-sm font-normal">
-                  Wedding
-                </h1>
+                <div className="flex flex-col items-center my-6 sm:my-10">
+                  <h2 className="serif text-5xl sm:text-6xl text-[#2C2C2C] font-normal leading-none tracking-widest">
+                    JESHKA
+                  </h2>
+                  <span className="text-[#8B7355] text-3xl font-serif my-2">&amp;</span>
+                  <h2 className="serif text-5xl sm:text-6xl text-[#2C2C2C] font-normal leading-none tracking-widest">
+                    METHUSHAL
+                  </h2>
+                </div>
 
                 <div className="flex flex-col items-center w-full mb-8 sm:mb-10">
-                  <p className="text-[13px] sm:text-[15px] uppercase tracking-widest text-[#2C2C2C] font-bold mb-2">DECEMBER</p>
+                  <p className="text-[13px] sm:text-[15px] uppercase tracking-widest text-[#2C2C2C] font-bold mb-2">SEPTEMBER</p>
                   <div className="flex items-center justify-center w-full gap-4">
                     <div className="flex-1 text-right border-y border-[#2C2C2C]/30 py-2">
                       <p className="text-[12px] sm:text-sm uppercase tracking-widest text-[#2C2C2C] font-bold">SATURDAY</p>
                     </div>
-                    <p className="serif text-7xl sm:text-[4.5rem] font-medium text-[#2C2C2C] leading-none px-1">12</p>
+                    <p className="serif text-7xl sm:text-[4.5rem] font-medium text-[#2C2C2C] leading-none px-1">26</p>
                     <div className="flex-1 text-left border-y border-[#2C2C2C]/30 py-2">
                       <p className="text-[12px] sm:text-sm uppercase tracking-widest text-[#2C2C2C] font-bold">AT 9:00 AM</p>
                     </div>
                   </div>
                   <p className="text-[13px] sm:text-[15px] uppercase tracking-widest text-[#2C2C2C] font-bold mt-2">2026</p>
+                  <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.15em] text-[#2C2C2C] font-medium mt-4 max-w-[240px] leading-relaxed">
+                    AT A NUPTIAL MASS UNITING THEM IN THE SACRAMENT OF HOLY MATRIMONY
+                  </p>
                 </div>
 
                 <a
-                  href="https://maps.app.goo.gl/RU45U8xe2TiZsmL98"
+                  href="https://maps.app.goo.gl/ccfqNXVjfcmpSLWH9"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="space-y-2 mt-2 sm:mt-4 text-[#2C2C2C] hover:opacity-70 transition-opacity block"
                 >
                   <p className="text-[12px] sm:text-sm uppercase tracking-widest font-bold flex items-center justify-center gap-1.5">
                     <MapPin size={12} className="text-[#8B7355]" />
-                    SHANGRI-LA
+                    ALL SAINTS' CHURCH
                   </p>
-                  <p className="text-[11px] sm:text-[12px] uppercase tracking-[0.15em] font-medium">COLOMBO</p>
+                  <p className="text-[11px] sm:text-[12px] uppercase tracking-[0.15em] font-medium">BORELLA</p>
                   <p className="text-[11px] sm:text-[12px] uppercase tracking-[0.15em] font-medium">COLOMBO, SRI LANKA</p>
                 </a>
 
-                <div className="mt-8 sm:mt-10">
-                  <p className="text-[12px] sm:text-sm uppercase tracking-[0.15em] font-bold text-[#2C2C2C]">RECEPTION TO FOLLOW</p>
+                <div className="mt-8 sm:mt-10 text-center px-4">
+                  <p className="text-[10px] sm:text-xs uppercase tracking-[0.15em] font-bold text-[#2C2C2C]">FOLLOWED BY A RECEPTION AT</p>
+                  <p className="text-[11px] sm:text-[13px] uppercase tracking-[0.15em] font-bold text-[#2C2C2C] mt-1">THE BALMORAL, THE KINGSBURY, COLOMBO</p>
+                  <p className="text-[10px] sm:text-xs uppercase tracking-[0.15em] font-bold text-[#2C2C2C] mt-1">FROM 11.00 A.M. ONWARDS</p>
                 </div>
 
                 <div className="mt-4 sm:mt-6 flex justify-center">
@@ -256,8 +258,8 @@ export default function StoryApp() {
 
                   <div className="flex flex-col items-center w-full mb-8">
                     <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-3 font-bold">Bride's Parents</p>
-                    <p className="serif text-xl text-[#2C2C2C] leading-relaxed">Mrs. Kanthi Silva</p>
-                    <p className="serif text-xl text-[#2C2C2C] leading-relaxed">&amp; Mr. Nimal Silva</p>
+                    <p className="serif text-xl text-[#2C2C2C] leading-relaxed">Mr. &amp; Mrs.</p>
+                    <p className="serif text-xl text-[#2C2C2C] leading-relaxed">Jude De Seram</p>
                   </div>
 
                   {/* Elegant Divider */}
@@ -269,8 +271,8 @@ export default function StoryApp() {
 
                   <div className="flex flex-col items-center w-full">
                     <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-3 font-bold">Groom's Parents</p>
-                    <p className="serif text-xl text-[#2C2C2C] leading-relaxed">Mrs. Sriyani Perera</p>
-                    <p className="serif text-[19px] text-[#2C2C2C] leading-relaxed">&amp; Mr. Gamini<br />Perera</p>
+                    <p className="serif text-xl text-[#2C2C2C] leading-relaxed">Mr. &amp; Mrs.</p>
+                    <p className="serif text-[19px] text-[#2C2C2C] leading-relaxed">Nilan Karunaratne</p>
                   </div>
                 </div>
               </motion.div>
@@ -331,92 +333,7 @@ export default function StoryApp() {
           </div>
         </section>
 
-        {/* --- SCREEN 2: Couple Screen --- */}
-        <section className="snap-section relative z-10 overflow-hidden bg-white rounded-t-[2.5rem]">
-          <div className="absolute inset-0 overflow-y-auto no-scrollbar flex flex-col items-center justify-start text-center">
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 1 }}
-              className="w-full h-[65dvh] shrink-0 relative"
-            >
-              <img
-                src="https://images.pexels.com/photos/34619778/pexels-photo-34619778.jpeg"
-                alt="Couple"
-                className="w-full h-full object-cover object-top"
-              />
-              {/* Soft white gradient at the bottom to blend into the text section */}
-              <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none" />
-            </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.2 }}
-              className="flex-1 w-full flex flex-col items-center justify-start text-center pt-2 pb-12 z-20 bg-white"
-            >
-              <h2 className="serif text-6xl md:text-7xl text-[#2C2C2C] font-normal leading-none mt-4">
-                OSHADINI
-              </h2>
-              <span className="script text-5xl md:text-6xl text-[#2C2C2C] my-1 opacity-80">and</span>
-              <h2 className="serif text-6xl md:text-7xl text-[#2C2C2C] font-normal leading-none">
-                CHANUPA
-              </h2>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* --- SCREEN 2.5: Our Story --- */}
-        <section className="snap-section relative z-10 overflow-hidden bg-[#FAF7F2]">
-          <div className="absolute inset-0 overflow-y-auto no-scrollbar flex flex-col items-center pb-20">
-
-            {/* Header Image */}
-            <div className="w-full h-[45dvh] relative shrink-0">
-              <img
-                src="https://images.pexels.com/photos/30641395/pexels-photo-30641395.jpeg"
-                alt="Couple Story 1"
-                className="w-full h-full object-cover rounded-b-[2.5rem] shadow-sm"
-              />
-              <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-[#FAF7F2] to-transparent"></div>
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1 }}
-              className="w-full max-w-sm px-6 pt-6 flex flex-col items-center text-center"
-            >
-              <h2 className="script text-7xl text-[#C8B29E] mb-8">Our Story</h2>
-
-              <div className="space-y-6 text-[#4A4A4A] text-[17px] md:text-[18px] leading-relaxed font-serif text-justify px-2">
-                <p className="text-center font-medium text-[#8B7355] text-base uppercase tracking-widest mb-8">
-                  Began in Colombo, Sri Lanka<br />2018
-                </p>
-
-                <p>
-                  Our journey began with a chance meeting in the vibrant city of Colombo. What started as a spark of curiosity quickly blossomed into a beautiful friendship, and eventually, the love of a lifetime.
-                </p>
-                <p>
-                  Over the years, we've shared countless laughs, supported each other through every milestone, and built a foundation of trust and understanding. We realized early on that every moment is simply better when we are together.
-                </p>
-
-                <p className="mt-2">
-                  Now, as we stand on the threshold of our greatest adventure yet, we couldn't be more thrilled.
-                </p>
-
-                <p className="text-[#3D2B1F] font-medium text-center italic mt-8 text-[16px]">
-                  With love in our hearts and joy beyond words, we invite you to join us as we say "I do" and step into our forever.
-                </p>
-              </div>
-
-              <div className="mt-12 flex items-center justify-center gap-3 w-1/2">
-                <div className="h-px bg-[#EAE1D3] flex-1"></div>
-                <div className="w-1.5 h-1.5 rotate-45 bg-[#C8B29E]"></div>
-                <div className="h-px bg-[#EAE1D3] flex-1"></div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
 
 
 
@@ -443,11 +360,11 @@ export default function StoryApp() {
                   <div className="absolute left-1/2 top-0 bottom-0 w-px bg-zinc-300 -translate-x-1/2" />
 
                   {[
-                    { time: "9:00 AM", title: "GUEST ARRIVAL" },
-                    { time: "9:30 AM", title: "PORUWA CEREMONY", sub: "Main Hall" },
-                    { time: "12:30 PM", title: "WEDDING RECEPTION", sub: "Grand Ballroom" },
-                    { time: "1:30 PM", title: "LUNCH BUFFET" },
-                    { time: "4:00 PM", title: "GOING AWAY" },
+                    { time: "8:30 AM", title: "GUEST ARRIVAL" },
+                    { time: "9:00 AM", title: "NUPTIAL MASS", sub: "All Saints' Church" },
+                    { time: "11:00 AM", title: "RECEPTION", sub: "The Balmoral, Kingsbury" },
+                    { time: "12:30 PM", title: "LUNCH" },
+                    { time: "3:30 PM", title: "GOING AWAY" },
                   ].map((item, idx) => (
                     <div key={idx} className="relative z-10 bg-white/70 backdrop-blur-sm p-4 rounded-xl border border-white shadow-sm w-[85%] mx-auto">
                       <p className="text-[13px] font-bold text-[#8B7355] mb-1">{item.time}</p>
@@ -477,18 +394,18 @@ export default function StoryApp() {
                   <h2 className="serif text-4xl tracking-[0.2em] text-[#3D2B1F] font-medium uppercase mb-6">Details</h2>
 
                   <div className="w-full h-32 rounded-xl overflow-hidden mb-4 relative">
-                    <img src="https://s3-us-west-2.amazonaws.com/handel-architects/images/_regular/00.849.07.001.jpg" className="w-full h-full object-cover" alt="Venue" />
+                    <img src="https://media.timeout.com/images/104094489/image.jpg" className="w-full h-full object-cover" alt="Venue" />
                   </div>
 
                   <div className="bg-[#EAE1D3] py-2 rounded-t-xl mb-1">
                     <p className="text-[12px] uppercase tracking-[0.2em] font-bold text-[#8B7355]">Location</p>
                   </div>
                   <div className="bg-white py-4 rounded-b-xl shadow-sm border border-white mb-4 flex flex-col items-center">
-                    <p className="text-[12px] uppercase font-bold text-[#3D2B1F]">Shangri-La</p>
-                    <p className="text-[10px] uppercase tracking-widest text-zinc-500 mt-1">Colombo</p>
+                    <p className="text-[12px] uppercase font-bold text-[#3D2B1F]">All Saints' Church</p>
+                    <p className="text-[10px] uppercase tracking-widest text-zinc-500 mt-1">Borella</p>
                     <p className="text-[10px] uppercase tracking-widest text-zinc-500 mb-3">Colombo, Sri Lanka</p>
                     <a
-                      href="https://maps.app.goo.gl/RU45U8xe2TiZsmL98"
+                      href="https://maps.app.goo.gl/ccfqNXVjfcmpSLWH9"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#EAE1D3] text-[#3D2B1F] rounded-full text-[10px] uppercase tracking-widest font-bold hover:bg-[#C8B29E] transition-colors"
@@ -498,74 +415,26 @@ export default function StoryApp() {
                     </a>
                   </div>
                 </div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
 
-        {/* --- SCREEN 6: RSVP --- */}
-        <section className="snap-section relative z-10 overflow-hidden">
-          <SectionBackground />
-          <div className="absolute inset-0 overflow-y-auto no-scrollbar flex flex-col items-center p-6 text-center">
-            <div className="w-full my-auto flex flex-col items-center justify-center py-10">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1 }}
-                className="bg-white p-6 md:p-10 rounded-[2.5rem] border border-[#EAE1D3] w-full max-w-sm min-h-[80vh] h-auto flex flex-col justify-center items-center shadow-xl"
-              >
-                <div className="flex items-center justify-center gap-3 w-[60%] mx-auto mb-10 mt-4 md:mt-0">
-                  <div className="h-px bg-zinc-300 flex-1"></div>
-                  <p className="serif text-[13px] uppercase tracking-[0.2em] font-medium text-[#2C2C2C]">PLEASE</p>
-                  <div className="h-px bg-zinc-300 flex-1"></div>
-                </div>
-
-                <div className="relative mb-12 w-[85%] max-w-[260px]">
-                  <img src="/floral_rsvp.png" alt="RSVP" className="w-full h-auto object-contain mix-blend-multiply" />
-                </div>
-
-                <p className="serif text-[13px] sm:text-[15px] uppercase tracking-[0.15em] font-bold text-[#2C2C2C] mb-6">
-                  BY NOVEMBER 12, 2026
-                </p>
-
-                <div className="w-full">
-                  <RSVPForm />
+                <div className="mt-8 mb-4">
+                  <p className="text-[#8B7355] text-[10px] sm:text-xs font-sans tracking-wider">
+                    Want a beautiful wedding website like this? Create yours with{' '}
+                    <a 
+                      target="_blank" 
+                      rel="noreferrer" 
+                      className="text-[#3D2B1F] hover:text-[#C8B29E] underline decoration-[#C8B29E] font-bold transition-colors" 
+                      href="https://wa.me/94707819074"
+                    >
+                      invitemint
+                    </a>
+                  </p>
                 </div>
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* --- SCREEN 7: Wishes --- */}
-        <section className="snap-section relative z-10 overflow-hidden">
-          <SectionBackground />
-          <div className="absolute inset-0 overflow-y-auto no-scrollbar flex flex-col items-center p-6 text-center">
-            <div className="w-full my-auto flex flex-col items-center justify-center py-10">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1 }}
-                className="bg-white p-6 md:p-10 rounded-[2.5rem] border border-[#EAE1D3] w-full max-w-sm h-auto flex flex-col justify-center items-center shadow-xl"
-              >
-                <div className="flex items-center justify-center gap-3 w-[60%] mx-auto mb-6 mt-4 md:mt-0">
-                  <div className="h-px bg-zinc-300 flex-1"></div>
-                  <p className="serif text-[13px] uppercase tracking-[0.2em] font-medium text-[#2C2C2C]">GUEST BOOK</p>
-                  <div className="h-px bg-zinc-300 flex-1"></div>
-                </div>
 
-                <h3 className="script text-5xl text-[#C8B29E] mb-6">Leave a Wish</h3>
-
-                <p className="serif text-[13px] sm:text-[15px] text-[#2C2C2C] mb-8 leading-relaxed">
-                  We'd love to hear from you! Please leave your wishes, advice, or a simple hello for us.
-                </p>
-
-                <div className="w-full">
-                  <WishesForm />
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
 
       </div>
 
