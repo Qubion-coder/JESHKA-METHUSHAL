@@ -88,6 +88,20 @@ export default function StoryApp() {
               <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-white/40 to-white/80" />
             </div>
 
+            {guestName && (
+              <motion.div
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.7, duration: 1 }}
+                className="absolute top-16 md:top-24 left-0 right-0 flex flex-col items-center z-20 px-4"
+              >
+                <p className="script text-4xl sm:text-5xl text-[#3D2B1F] drop-shadow-sm mb-3 text-center leading-relaxed">
+                  We cordially invite <br/> {guestPrefix} {guestName}
+                </p>
+                <div className="h-px w-16 bg-[#3D2B1F]/50 mt-2"></div>
+              </motion.div>
+            )}
+
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -156,20 +170,6 @@ export default function StoryApp() {
                 transition={{ duration: 1 }}
                 className="w-full max-w-sm flex flex-col items-center justify-center text-[#3D2B1F]"
               >
-                {guestName && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.8, duration: 1 }}
-                    className="mb-8 flex flex-col items-center"
-                  >
-                    <p className="script text-5xl sm:text-6xl text-[#3D2B1F] drop-shadow-sm mb-3">
-                      Dear {guestPrefix} {guestName},
-                    </p>
-                    <div className="h-px w-16 bg-[#3D2B1F]/50"></div>
-                  </motion.div>
-                )}
-
                 <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.15em] font-medium text-[#2C2C2C] mb-1 px-4 leading-relaxed">
                   REQUEST THE HONOUR OF YOUR PRESENCE AND PRAYERS
                 </p>
@@ -360,7 +360,6 @@ export default function StoryApp() {
                   <div className="absolute left-1/2 top-0 bottom-0 w-px bg-zinc-300 -translate-x-1/2" />
 
                   {[
-                    { time: "8:30 AM", title: "GUEST ARRIVAL" },
                     { time: "9:00 AM", title: "NUPTIAL MASS", sub: "All Saints' Church" },
                     { time: "11:00 AM", title: "RECEPTION", sub: "The Balmoral, Kingsbury" },
                     { time: "12:30 PM", title: "LUNCH" },
@@ -406,6 +405,50 @@ export default function StoryApp() {
                     <p className="text-[10px] uppercase tracking-widest text-zinc-500 mb-3">Colombo, Sri Lanka</p>
                     <a
                       href="https://maps.app.goo.gl/ccfqNXVjfcmpSLWH9"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#EAE1D3] text-[#3D2B1F] rounded-full text-[10px] uppercase tracking-widest font-bold hover:bg-[#C8B29E] transition-colors"
+                    >
+                      <MapPin size={10} />
+                      Live Location
+                    </a>
+                  </div>
+                </div>
+
+
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* --- SCREEN 6: Reception --- */}
+        <section className="snap-section relative z-10 overflow-hidden">
+          <SectionBackground />
+          <div className="absolute inset-0 overflow-y-auto no-scrollbar flex flex-col items-center p-6 text-center">
+            <div className="w-full my-auto flex flex-col items-center justify-center py-10">
+              <motion.div
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                transition={{ duration: 1 }}
+                className="w-full max-w-sm flex flex-col gap-4"
+              >
+                <div className="bg-[#FAF7F2] p-8 rounded-[2rem] shadow-md border border-white">
+                  <h3 className="script text-4xl text-[#8B7355] mb-1">the</h3>
+                  <h2 className="serif text-4xl tracking-[0.2em] text-[#3D2B1F] font-medium uppercase mb-6">Reception</h2>
+
+                  <div className="w-full h-32 rounded-xl overflow-hidden mb-4 relative">
+                    <img src="https://lh3.googleusercontent.com/gps-cs-s/AHRPTWkrGP1afpPpwTazTZC0V9s7lvm0UC7J9kEvohJz6enuBJg5S2yU57SAhP49AqjT6uSqx3TSyQL8out8WSGSVaP7RMEvj-AEmDfL-0g3_II7vGVoCRjFTeJlijKSH8fsfFX_DLBPsIuMBcbM=s1360-w1360-h1020-rw" className="w-full h-full object-cover" alt="The Balmoral, The Kingsbury" />
+                  </div>
+
+                  <div className="bg-[#EAE1D3] py-2 rounded-t-xl mb-1">
+                    <p className="text-[12px] uppercase tracking-[0.2em] font-bold text-[#8B7355]">Location</p>
+                  </div>
+                  <div className="bg-white py-4 rounded-b-xl shadow-sm border border-white mb-4 flex flex-col items-center">
+                    <p className="text-[12px] uppercase font-bold text-[#3D2B1F]">The Balmoral, The Kingsbury</p>
+                    <p className="text-[10px] uppercase tracking-widest text-zinc-500 mt-1">Colombo</p>
+                    <p className="text-[10px] uppercase tracking-widest text-zinc-500 mb-3">Sri Lanka</p>
+                    <a
+                      href="https://maps.app.goo.gl/nzQpCUHb316XYKGh6"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#EAE1D3] text-[#3D2B1F] rounded-full text-[10px] uppercase tracking-widest font-bold hover:bg-[#C8B29E] transition-colors"
