@@ -95,7 +95,7 @@ export default function StoryApp() {
                 transition={{ delay: 0.7, duration: 1 }}
                 className="absolute top-16 md:top-24 left-0 right-0 flex flex-col items-center z-20 px-4"
               >
-                <p className="script text-4xl sm:text-5xl text-[#3D2B1F] drop-shadow-sm mb-3 text-center leading-relaxed">
+                <p className="serif text-3xl sm:text-4xl text-[#3D2B1F] drop-shadow-sm mb-3 text-center leading-relaxed">
                   We cordially invite <br/> {guestPrefix} {guestName}
                 </p>
                 <div className="h-px w-16 bg-[#3D2B1F]/50 mt-2"></div>
@@ -108,8 +108,8 @@ export default function StoryApp() {
               transition={{ delay: 0.5, duration: 1 }}
               className="z-10 flex flex-col items-center gap-8"
             >
-              <h1 className="script text-6xl sm:text-7xl text-[#2C2C2C] drop-shadow-sm font-normal text-center px-4">
-                Jeshka <span className="text-[#8B7355] text-5xl">&amp;</span> Methushal
+              <h1 className="script text-5xl sm:text-6xl text-[#2C2C2C] drop-shadow-sm font-normal text-center px-4">
+                Jeshka <span className="text-[#8B7355] text-4xl">&amp;</span> Methushal
               </h1>
               <p className="text-sm uppercase tracking-[0.3em] text-[#2C2C2C] font-medium text-center">
                 Wedding Invitation
